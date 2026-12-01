@@ -11,7 +11,7 @@ description: |
   "skill de terceiro", "confere essa skill antes de eu instalar", "minha skill esta boa?",
   "analisa a qualidade dessa skill". NAO usar para criar skill nova nem para consertar skill
   (isso e a skill criar-skill): aqui e diagnostico e veredito.
-version: 1.1
+version: 1.2
 context: meuos
 user-invocable: true
 argument-hint: "[caminho da pasta da skill, ou cole o SKILL.md na conversa]"
@@ -34,10 +34,10 @@ ou publicar: **essa skill funciona bem?** (qualidade) e **essa skill pode me pre
 > instalada da instrucoes ao SEU agente, que tem acesso aos SEUS arquivos e dados. Instalar
 > sem ler e entregar o crachas da empresa sem entrevista.
 
-Numeros de mercado ajudam a levar a serio: pesquisa citada pelo scanner de skills da NVIDIA
-aponta que cerca de 1 em cada 4 skills publicas tem alguma vulnerabilidade, e 1 em cada 20
-tem intencao provavelmente maliciosa. A Anthropic oferece um scanner assim so no plano
-Enterprise; esta skill cobre o mesmo terreno por leitura guiada.
+O risco e real: em 2026, empresas de seguranca acharam centenas de skills maliciosas em lojas
+abertas de skills, e a regra oficial da Anthropic e usar skill so de fonte confiavel (criada
+por voce ou pela propria Anthropic) e revisar todos os arquivos antes. A Anthropic oferece um
+scanner so no plano Enterprise; esta skill cobre o mesmo terreno por leitura guiada.
 
 ---
 
@@ -90,8 +90,8 @@ VERMELHO (comprometido, a skill falha nisso). Anote a evidencia de cada nota.
 | 3 | **Clareza** | Os passos sao imperativos, com entradas e saidas explicitas? | Instrucao vaga tipo "processe adequadamente", que cada execucao interpreta de um jeito |
 | 4 | **Entrega definida** | O formato do resultado esta especificado, com pelo menos 1 exemplo real? | Nao da pra saber como e uma entrega correta lendo a skill |
 | 5 | **Tamanho** | O corpo cabe em 1-2 telas, com detalhe extenso em arquivo de referencia? | Manual de dezenas de paginas colado dentro do SKILL.md |
-| 6 | **Limites** | Existe secao do que NUNCA fazer? Acao externa (enviar, publicar, pagar) exige confirmacao? | Nenhum limite declarado, ou acao externa sem trava de confirmacao |
-| 7 | **Vivacidade** | Tem version no frontmatter? Evita informacao que apodrece (preco, data, nome de ferramenta)? | Sem versao e cheia de dado datado que vai enganar o agente daqui a 6 meses |
+| 6 | **Limites** | Os limites estao declarados, cada um com o motivo ("pede aprovacao antes de enviar, porque...")? Acao externa (enviar, publicar, pagar) exige confirmacao? | Nenhum limite declarado, ou acao externa sem trava de confirmacao |
+| 7 | **Vivacidade** | Tem version no frontmatter? Evita informacao que apodrece (preco, data, nome de ferramenta)? Muitos NUNCA/SEMPRE em maiusculas sem motivo = AMARELO: modelo novo le ao pe da letra | Sem versao e cheia de dado datado que vai enganar o agente daqui a 6 meses |
 
 **Por que esses 7:** sao a traducao, para o dia a dia de gestor, do checklist oficial de
 autoria da Anthropic (limites de description, corpo enxuto, exemplos, graus de liberdade)
@@ -181,6 +181,10 @@ Monte o relatorio SEMPRE neste formato, com o veredito na primeira linha:
 - **Skill de TERCEIRO reprovada:** NAO instale. Nao existe "instalar so pra testar": skill
   instalada ja da instrucoes ao seu agente. Se a skill parece util, procure equivalente de
   fonte confiavel ou recrie voce mesmo a parte boa com a `criar-skill`.
+- **Skill SUA antiga, ou depois de trocar o modelo do agente:** pergunte se ela ainda faz
+  falta. Rode o mesmo pedido com e sem a skill, desligando sem apagar (como no Passo 4 da
+  `criar-skill`). Saiu igual ou melhor sem ela? Ela virou peso: enxugue com a `criar-skill`
+  ou deixe desligada.
 - **USAR COM ATENCAO:** decisao do usuario, de olhos abertos: apresente o que pesou e deixe
   ele decidir. Sugira consertar os amarelos antes de compartilhar com outras pessoas.
 

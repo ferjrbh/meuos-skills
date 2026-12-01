@@ -78,7 +78,7 @@ Os ritos essenciais do MeuOS. Comece pela **MeuOS do Zero**.
 | **[Otimizar OS](skills/otimizar-os/SKILL.md)** | Confere seus docs contra a realidade (código/banco/automações) **e** compacta/organiza — num fluxo só | *"otimizar os"*, *"confere mds"*, *"docs batem com a realidade?"*, *"limpar terreno"* |
 | **[Otimizar Custo](skills/otimizar-custo/SKILL.md)** | Reduz o custo de tokens higienizando a memória do agente | *"otimizar custo"*, *"otimizar memória"* |
 | **[Conferir Entrega](skills/conferir-entrega/SKILL.md)** | Checa tudo antes de declarar uma tarefa concluída | *"conferir entrega"*, *"terminei"* |
-| **[Criar Skill](skills/criar-skill/SKILL.md)** | Transforma uma tarefa sua num procedimento reutilizável do agente: entrevista, template, teste e instalação | *"criar skill"*, *"transformar isso em skill"* |
+| **[Criar Skill](skills/criar-skill/SKILL.md)** | Transforma uma tarefa que você fez e corrigiu com o agente num procedimento reutilizável: armadilhas, limites com motivo, teste com e sem a skill e instalação | *"criar skill"*, *"transformar isso em skill"* |
 | **[Avaliar Skill](skills/avaliar-skill/SKILL.md)** | Audita a qualidade e os riscos de uma skill (sua ou de terceiro) antes de instalar ou publicar: veredito APROVADA / USAR COM ATENÇÃO / REPROVADA, com os consertos priorizados | *"avalia essa skill"*, *"essa skill é segura?"*, *"posso instalar essa skill?"* |
 | **[Buscar Skills Novas](skills/buscar-skills-novas/SKILL.md)** | Compara o catálogo do MeuOS com o que você tem instalado, confere a segurança de cada skill e instala só o que você aprovar | *"busca skills novas"*, *"tem skill nova?"*, *"atualiza minhas skills"* |
 

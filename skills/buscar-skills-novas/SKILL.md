@@ -1,7 +1,7 @@
 ---
 name: buscar-skills-novas
-description: "Consulta o catalogo publico de skills do MeuOS no GitHub, compara com as skills instaladas localmente, mostra as novidades em tabela numerada e instala apenas o que o usuario aprovar. Usar quando o usuario disser 'busca skills novas', 'tem skill nova?', 'atualiza minhas skills', 'o que saiu de novo no MeuOS', 'instala a skill X do catalogo'. Funciona no Claude, no ChatGPT (Codex) e em agente OpenClaw."
-version: 1.1
+description: "Consulta o catalogo publico de skills do MeuOS no GitHub, compara com as skills instaladas localmente, mostra as novidades em tabela numerada e instala apenas o que o usuario aprovar. Usar quando o usuario disser 'busca skills novas', 'tem skill nova?', 'atualiza minhas skills', 'o que saiu de novo no MeuOS', 'instala a skill X do catalogo'. Funciona no Claude, no ChatGPT (Codex) e em agente OpenClaw. NAO usar para skill de fora do catalogo, baixada ou recebida de alguem (use avaliar-skill antes), nem para editar uma skill sua (use criar-skill)."
+version: 1.2
 author: Fernando Lúcio · Aion Group
 homepage: https://www.meuos.com.br
 instagram: https://instagram.com/fernandolucio.ia

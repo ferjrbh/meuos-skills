@@ -1,17 +1,18 @@
 ---
 name: criar-skill
 description: |
-  Cria uma skill nova para o seu agente a partir de uma tarefa que voce ja faz e quer padronizar —
-  transforma o SEU jeito de fazer em um procedimento reutilizavel (SKILL.md) que o agente executa
-  sozinho nas proximas vezes, sem voce precisar explicar tudo de novo. Conduz a entrevista
-  (o que faz, quando dispara, formato da entrega, o que nunca fazer), escreve o rascunho com o
-  template oficial, testa com 2-3 pedidos reais e instala na pasta certa do SEU agente
-  (Claude Code ou app ChatGPT/Codex). Tambem conserta skill existente que nao esta disparando
-  ou que entrega fora do formato. Executa quando o usuario diz "criar skill", "criar uma skill",
-  "transformar isso em skill", "virar skill", "ensinar meu agente a fazer X sempre assim",
-  "padronizar essa tarefa", "toda vez que eu pedir X, faca Y", "salvar esse processo",
-  "melhorar minha skill", "minha skill nao dispara", "skill do zero", "documentar meu jeito de fazer".
-version: 1.1
+  Cria uma skill nova para o seu agente a partir de uma tarefa que voce acabou de fazer com ele (e
+  corrigiu) ou que repete toda semana: transforma o SEU jeito de fazer em um SKILL.md que o agente
+  segue sozinho. Aproveita as correcoes da conversa como armadilhas, escreve no template oficial,
+  instala na pasta certa do seu agente e testa em conversa nova, com e sem a skill. Tambem edita,
+  conserta ou enxuga skill sua: nao dispara, entrega fora do formato, mudou o processo ou ficou
+  velha depois de uma troca de modelo. Executa quando o usuario diz "criar skill", "transformar
+  isso em skill", "vira skill", "ensinar meu agente a fazer X sempre assim", "toda vez que eu
+  pedir X, faca Y", "melhorar minha skill", "editar minha skill X", "atualiza minha skill X
+  com...", "minha skill nao dispara", "fazer a minha versao dessa skill" (skill de terceiro:
+  passar antes na avaliar-skill). NAO usar para dar nota ou auditar skill pronta (avaliar-skill)
+  nem para instalar ou atualizar skills do catalogo (buscar-skills-novas).
+version: 1.2
 context: meuos
 user-invocable: true
 argument-hint: "[tarefa ou nome da skill] (sem args = entrevista do zero)"
@@ -49,6 +50,16 @@ Voce ensina uma vez, com calma; o agente repete sempre, do seu jeito.
   voce ou o agente puxam o assunto numa conversa.
 - Ja existe uma skill da biblioteca que cobre — melhorar a existente vence criar uma concorrente.
 
+**Nem toda skill e passo a passo.** Tres formas que tambem valem:
+- **Referencia:** a tabela de precos, o catalogo, o glossario da empresa. A skill diz QUANDO
+  consultar e aponta para o arquivo no seu OS, sem colar o conteudo dentro dela.
+- **Identidade visual:** suas cores, fontes e logo, para todo documento ou slide sair no padrao.
+- **Comportamento em uma linha:** "me entreviste sobre cada decisao deste plano antes de
+  concordar". Sem processo, so muda o jeito do agente agir naquele assunto.
+
+**Gostou de uma skill de fora?** Nao instale de olho fechado: rode a `avaliar-skill` nela e
+depois peca aqui a SUA versao, so com o que voce entendeu e quer usar.
+
 ---
 
 ## Anatomia de uma skill
@@ -74,9 +85,20 @@ O `SKILL.md` tem duas partes, e cada uma tem um papel diferente:
 
 ---
 
-## Passo 1 — Entrevista (4 perguntas, antes de escrever)
+## Passo 1 — Comece pela tarefa, nao pelo formulario
 
-Responda (ou deixe o agente perguntar) estas 4 perguntas. Sem elas, a skill nasce vaga:
+**Caminho principal: faca a tarefa uma vez com o agente.** Peca o trabalho numa conversa
+normal e trate o agente como alguem no primeiro dia: errou o formato, voce corrige; esqueceu
+uma etapa, voce aponta; usou o tom errado, voce ajusta. Quando sair do jeito que voce queria,
+diga "vira skill". O agente le o proprio historico ANTES de perguntar qualquer coisa: os passos
+que deram certo, a ordem, as ferramentas usadas e, principalmente, **cada correcao sua**, que
+vira uma linha da secao Armadilhas. O caso da conversa vira regra geral: cliente, prazo e
+valores passam a ser o que muda a cada pedido. Depois so confirma com voce o que nao ficou
+claro, numa pergunta so: o nome da skill, as frases que voce diria para chama-la e o que o
+agente precisaria e nao tem (uma agenda, uma tabela).
+
+**Caminho B (sem conversa para aproveitar): a entrevista.** Responda (ou deixe o agente
+perguntar) estas 5 perguntas. Sem elas, a skill nasce vaga:
 
 1. **O que a skill faz?** Em 1 frase, com o resultado final claro.
    ("Monta a proposta comercial no meu modelo, com precos da tabela vigente.")
@@ -85,12 +107,10 @@ Responda (ou deixe o agente perguntar) estas 4 perguntas. Sem elas, a skill nasc
    ("faz a proposta pro cliente X", "monta o orcamento", "manda a proposta padrao")
 3. **Qual o formato da entrega?** Documento? Tabela? Mensagem pronta? Com quais secoes,
    em qual ordem, salvo onde?
-4. **O que ela NUNCA deve fazer?** Os limites: nao enviar sem sua aprovacao, nao inventar
-   preco, nao mexer em outro contexto, nao prometer prazo que nao existe.
-
-Se a conversa atual JA CONTEM a tarefa feita (voce acabou de fazer junto com o agente e disse
-"vira skill"), o agente extrai as respostas do proprio historico — os passos executados, as
-correcoes que voce fez no caminho — e so confirma com voce antes de escrever.
+4. **Quais os limites, e por que?** Cada limite com o motivo: "pedir minha aprovacao antes de
+   enviar, porque o texto vai para o cliente"; "usar so os precos da tabela vigente, porque
+   preco de memoria ja saiu errado".
+5. **O que costuma dar errado?** As armadilhas que voce ja conhece nessa tarefa.
 
 ---
 
@@ -104,6 +124,7 @@ name: nome-da-skill
 description: |
   O que ela faz + resultado final. Executa quando o usuario diz
   "frase real 1", "frase real 2", "frase real 3", "frase real 4", "frase real 5".
+  NAO usar para [pedido vizinho] (isso e a skill [outra]).
 version: 1.0
 ---
 
@@ -120,9 +141,12 @@ version: 1.0
 ## Formato da entrega
 [Secoes, ordem, onde salvar. Se tem modelo, cole o modelo aqui.]
 
-## O que NUNCA fazer
-- [Limite 1]
-- [Limite 2]
+## Limites (com o motivo)
+- [Limite 1, porque ...]
+- [Limite 2, porque ...]
+
+## Armadilhas
+- [O que costuma dar errado → o jeito certo. Cada correcao que voce fez vira uma linha aqui.]
 
 ## Exemplo
 Pedido: "[frase real do usuario]"
@@ -134,8 +158,13 @@ Entrega esperada: [como fica o resultado]
 - **Explique o porque** dos passos criticos ("confira o preco na tabela ANTES de escrever,
   porque preco desatualizado ja causou retrabalho") — o agente respeita mais a regra quando
   entende a razao dela.
-- **Inclua 1 exemplo real** de pedido + entrega. Um exemplo bom vale mais que tres paragrafos
-  de descricao.
+- **Poupe o NUNCA e o SEMPRE em maiusculas.** Os modelos novos levam "nunca" ao pe da letra,
+  inclusive onde voce queria uma excecao. Escreva o limite com o motivo e guarde o NUNCA para
+  seguranca (senha, envio sem aprovacao).
+- **Inclua 1 exemplo real** de pedido + entrega, com nome de cliente e valores trocados por
+  ficticios. Um exemplo bom vale mais que tres paragrafos de descricao.
+
+**Mostre o rascunho ao usuario e so instale com o OK dele.**
 - **Curta e magra.** Skill boa cabe em 1-2 telas. Se esta virando um manual de 500 linhas,
   provavelmente sao DUAS skills disfarcadas de uma — separe.
 
@@ -158,12 +187,19 @@ o agente saberia que e essa skill?". Se a resposta e "talvez", adicione a frase 
 
 ## Passo 4 — Teste real (antes de dar por pronta)
 
-Nao declare a skill pronta sem testar. O teste e simples:
+Nao declare a skill pronta sem testar. Instale antes (o Passo 5 mostra onde) e entao:
 
 1. **Abra uma conversa NOVA** (importante: sem o historico de hoje, para o agente depender
-   so da skill) e faca 2-3 pedidos reais, do jeito que voce falaria numa terca-feira qualquer.
+   so da skill) e faca **3 pedidos reais** que DEVEM disparar, do jeito que voce falaria numa
+   terca-feira qualquer, e **2 pedidos vizinhos** que NAO devem (parecidos, mas de outro
+   assunto). Disparou nos vizinhos? A descricao esta larga demais: diga nela quando NAO usar.
 2. **Avalie:** disparou sozinha? Seguiu os passos? Entregou no formato? Respeitou os limites?
-3. **Corrija a SKILL, nao so o resultado.** Se voce precisou corrigir a entrega, volte no
+3. **Rode uma vez SEM a skill**, sem apagar nada: no Claude Code, digite `/skills`, marque a
+   skill e aperte Espaco para desligar; no ChatGPT/Codex, tire por um momento a linha dela da
+   secao "## Skills instaladas" do `AGENTS.md` (guarde a linha para voltar). Conversa nova,
+   mesmo pedido. Saiu igual ou melhor sem ela? A skill sobra ou esta grande demais: enxugue.
+   Saiu pior? Religue: ela esta fazendo diferenca.
+4. **Corrija a SKILL, nao so o resultado.** Se voce precisou corrigir a entrega, volte no
    SKILL.md e ajuste a instrucao que falhou. Corrigir so o resultado conserta hoje;
    corrigir a skill conserta para sempre — e essa e a diferenca entre ter um POP vivo
    e ter um papel na gaveta.
@@ -216,6 +252,8 @@ Toda vez que a skill errar ou o seu processo mudar:
 1. Ajuste o SKILL.md (a instrucao especifica que falhou, nao o arquivo inteiro).
 2. Suba a `version` no frontmatter (1.0 → 1.1) — assim voce sabe qual versao esta instalada onde.
 3. Se voce usa os dois agentes, espelhe a mudanca nas duas instalacoes (Claude e ChatGPT).
+4. **Trocou o modelo do agente?** Refaca o teste do Passo 4, com e sem a skill, e apague a
+   cautela cujo motivo sumiu: instrucao escrita para o modelo antigo pode atrapalhar o novo.
 
 ---
 
@@ -225,6 +263,8 @@ Toda vez que a skill errar ou o seu processo mudar:
   skill e procedimento de conversa.
 - **Nao publica na biblioteca oficial do MeuOS** — sua skill e sua, instalada no seu agente.
   Para dominar o modelo e receber as skills oficiais atualizadas: www.meuos.com.br.
+- **Nao da nota nem audita skill pronta** (isso e a `avaliar-skill`) e **nao instala skill do
+  catalogo** (isso e a `buscar-skills-novas`).
 - **Nao substitui o seu julgamento** — a skill padroniza a execucao; a decisao de negocio
   continua sendo sua.
 
@@ -236,11 +276,12 @@ Toda vez que a skill errar ou o seu processo mudar:
 
 ## Checklist final: a execucao foi bem feita? (conferir ANTES de declarar concluido)
 
-- [ ] Entrevista das 4 perguntas feita ANTES de escrever
-- [ ] Rascunho segue o template oficial (frontmatter valido: name, description com gatilhos, version)
-- [ ] Teste de disparo feito: 2-3 pedidos reais disparam, e pedido fora do escopo NAO dispara
+- [ ] Partiu da tarefa feita na conversa (correcoes viraram Armadilhas) ou da entrevista do Passo 1
+- [ ] Rascunho segue o template oficial (frontmatter valido: name, description com gatilhos e quando NAO usar, version)
+- [ ] Teste em conversa nova: 3 pedidos reais disparam e 2 vizinhos NAO disparam
+- [ ] Rodada sem a skill feita, sem apagar nada; a skill faz diferenca ou foi enxugada
 - [ ] Instalada na pasta do agente correto (Claude: `~/.claude/skills/` · Codex: `.meuos/skills/` + AGENTS.md)
-- [ ] A skill nova declara o que NUNCA faz (regras de seguranca)
+- [ ] A skill nova declara os limites com o motivo e nao carrega dado sensivel
 - [ ] Nenhuma skill existente sobrescrita sem mostrar antes
 
 Se algum item falhou: corrigir ANTES de declarar concluido. Nunca reportar "feito" com item pendente.
