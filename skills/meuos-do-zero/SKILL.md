@@ -6,7 +6,7 @@ description: |
   (Claude Code, app ChatGPT/Codex, VSCode, Cursor, etc.), detecta em qual agente esta rodando,
   confirma se e a pasta certa, escaneia o que existe, infere seus contextos e confirma com voce,
   CLASSIFICA os arquivos .md avulsos propondo um destino pra cada um, e cria/repara a estrutura
-  canonica DUAL (claude.md + AGENTS.md, soul.md, guia_do_os.md + contextos com
+  canonica (claude.md + AGENTS.md + GEMINI.md, soul.md, guia_do_os.md + contextos com
   documento_mestre/aprendizados_do_dia/changelog/index) usando os templates oficiais do MeuOS.
   Tambem verifica se as skills estao instaladas no lugar certo DO SEU agente. Nao-destrutiva:
   nunca apaga nem sobrescreve conteudo sem mostrar — no maximo MOVE, com aprovacao. Para
@@ -14,7 +14,7 @@ description: |
   Executa quando o usuario diz "meuos do zero", "configurar meu os", "comecar meu os", "montar meu os",
   "instalei errado", "meu os ta baguncado", "nao tenho os ainda", "organizar meu os do zero",
   "consertar minha instalacao", "setup do os", "arrumar meu os", "organizar esta pasta no padrao".
-version: 1.3
+version: 1.4
 context: meuos
 user-invocable: true
 author: Fernando Lúcio · Aion Group
@@ -50,7 +50,7 @@ templates oficiais do MeuOS.
 
 ## Modelo canonico do MeuOS (o alvo)
 
-O MeuOS fala **dois cerebros**: Claude e ChatGPT. Cada agente le uma porta de entrada diferente,
+O MeuOS fala com varios agentes: Claude, ChatGPT e Gemini (Antigravity). Cada agente le uma porta de entrada diferente,
 mas as REGRAS moram num lugar so — as entradas sao finas e nunca divergem.
 
 **Na raiz do OS:**
@@ -58,6 +58,7 @@ mas as REGRAS moram num lugar so — as entradas sao finas e nunca divergem.
 |---------|----------------|
 | `claude.md` | Entrada do CLAUDE — regras globais. Identidade, regras, mapa de contextos |
 | `AGENTS.md` | Entrada do CHATGPT/Codex — fina, aponta pro claude.md ("leia-o como se fosse este arquivo") |
+| `GEMINI.md` | Entrada do Gemini (Antigravity) — fina, aponta pro claude.md |
 | `soul.md` | Personalidade do agente — tom, postura, papel. Leve, so comportamento |
 | `guia_do_os.md` | Explica como o OS funciona |
 | `index.md` | Catalogo geral — aponta pra tudo e pro index de cada contexto |
@@ -86,8 +87,8 @@ setup**: satelite nasce durante o trabalho, quando um tema ganha detalhe duravel
 > O OS pode ser **flat** (tudo na raiz), **com pastas** (raiz + contextos) ou **com subpastas**
 > (raiz + pastas + subpastas). A skill se adapta ao que existir — nunca assume que e flat.
 >
-> **Regra anti-drift**: as entradas (claude.md e AGENTS.md) sao FINAS. Regra viva mora no
-> soul.md (comportamento) e nos documentos de cada contexto — nunca duplicada nas duas entradas.
+> **Regra anti-drift**: as entradas (claude.md, AGENTS.md e GEMINI.md) sao FINAS. Regra viva mora no
+> soul.md (comportamento) e nos documentos de cada contexto — nunca duplicada nas entradas.
 
 ---
 
@@ -114,7 +115,7 @@ Codex CLI)? Isso muda DOIS caminhos ao longo da skill — anote e use consistent
 | Pasta de skills | `~/.claude/skills/{slug}/SKILL.md` | `.meuos/skills/{slug}/SKILL.md` (dentro da pasta do OS) |
 | Registro extra | — | cada skill referenciada na secao `## Skills instaladas` do AGENTS.md da raiz |
 
-Em outro agente (Cursor, Gemini CLI, etc.), pergunte ao usuario qual cerebro ele considera o
+Em outro agente (Antigravity, Cursor, Gemini CLI, etc.), pergunte ao usuario qual cerebro ele considera o
 principal e use o caminho correspondente.
 
 ---
@@ -140,7 +141,7 @@ e salva no caminho do SEU agente (tabela do PASSO 0.5).
 Escanear a pasta confirmada (ate 2 niveis de profundidade) para entender o que existe:
 
 1. **Estrutura**: e flat, com pastas, ou com subpastas? Quais pastas parecem ser contextos?
-2. **Arquivos canonicos na raiz**: existe `claude.md`? `AGENTS.md`? `soul.md`? `guia_do_os.md`?
+2. **Arquivos canonicos na raiz**: existe `claude.md`? `AGENTS.md`? `GEMINI.md`? `soul.md`? `guia_do_os.md`?
    `index.md`? (`MEMORY.md` e `.meuos/` sao sinais auxiliares — registre se existirem.)
 3. **Por contexto**: cada pasta-contexto tem `claude.md`, `AGENTS.md`, `documento_mestre.md`,
    `aprendizados_do_dia.md`, `changelog.md`, `index.md`?
@@ -162,6 +163,7 @@ RAIZ
 ✓ Pasta existe
 ✗ Falta claude.md (suas regras globais — o agente esta sem norte)
 ✗ Falta AGENTS.md (a entrada do ChatGPT — sem ela o Codex trabalha "cego")
+✗ Falta GEMINI.md (a entrada do Gemini/Antigravity)
 ✗ Falta soul.md (personalidade do agente)
 ⚠️ index.md nao existe
 
@@ -224,7 +226,7 @@ aprovacao**:
 ```
 Plano (nada e criado sem seu OK):
 1. Criar claude.md na raiz (suas regras + mapa dos contextos) — template MeuOS
-2. Criar AGENTS.md na raiz (entrada do ChatGPT, apontando pro claude.md)
+2. Criar AGENTS.md e GEMINI.md na raiz (entradas do ChatGPT e do Gemini, apontando pro claude.md)
 3. Criar soul.md e guia_do_os.md na raiz
 4. Criar index.md da raiz
 5. Em cada contexto (A, B, C): criar claude.md, AGENTS.md, documento_mestre.md,
@@ -252,13 +254,13 @@ Para cada item aprovado:
 2. Substituir os marcadores pelas respostas da mini-entrevista:
    `{{NOME}}` · `{{NOME_OS}}` · `{{IDENTIDADE}}` · `{{PAPEL_AGENTE}}` · `{{ESTILO}}` · `{{CONTEXTO}}` · `{{LISTA_CONTEXTOS}}` · `{{DATA}}`
 3. Salvar com o **nome final correto** (ex: `documento-mestre.md` → `documento_mestre.md`;
-   `agents-raiz.md` → `AGENTS.md` na raiz; `agents-contexto.md` → `AGENTS.md` na pasta do contexto).
+   `agents-raiz.md` → `AGENTS.md` na raiz; `gemini-raiz.md` → `GEMINI.md` na raiz; `agents-contexto.md` → `AGENTS.md` na pasta do contexto).
 
 **6b. Nao-destrutivo — regra de ouro**
 - Se o arquivo **ja existe**, NUNCA sobrescrever direto. Mostrar o que tem hoje vs o template e
   perguntar: completar o que falta, ou deixar como esta.
-- **Caso especial AGENTS.md**: se o claude.md ja existe com conteudo proprio (customizado), o
-  AGENTS.md criado e o PONTEIRO FINO do template (aponta pro claude.md) — NUNCA uma copia do
+- **Caso especial AGENTS.md e GEMINI.md**: se o claude.md ja existe com conteudo proprio (customizado), o
+  AGENTS.md (e o GEMINI.md) criado e o PONTEIRO FINO do template (aponta pro claude.md) — NUNCA uma copia do
   conteudo. Copiar criaria duas fontes que divergem com o tempo.
 - So criar do zero o que **nao existe**. Mover so o que foi aprovado no PASSO 4.5.
 
@@ -293,7 +295,7 @@ fundo — isso e o curso):
 - **Nunca APAGAR arquivo do usuario** — no maximo mover/fundir, com aprovacao (o original preservado em `historico/`)
 - **Nunca sobrescrever conteudo existente** sem mostrar antes/depois e perguntar
 - **Nunca inventar** os contextos do usuario — inferir e confirmar
-- **Nunca duplicar regras entre claude.md e AGENTS.md** — a entrada do outro agente e sempre o ponteiro fino
+- **Nunca duplicar regras entre claude.md, AGENTS.md e GEMINI.md** — a entrada do outro agente e sempre o ponteiro fino
 - **Nunca fazer questionario longo** — so o essencial; o resto e o curso
 - **Nunca colocar regra operacional no soul.md** — soul e so personalidade/comportamento, leve
 - Usar **sempre os templates oficiais** do repo (nao improvisar estrutura)
@@ -306,7 +308,7 @@ fundo — isso e o curso):
 - [ ] Diagnostico e plano apresentados; NADA foi executado sem aprovacao
 - [ ] Arquivos criados a partir dos templates oficiais, marcadores substituidos (nenhum `{{...}}` sobrando)
 - [ ] Nenhum arquivo do usuario apagado ou sobrescrito (mover/fundir = original preservado em `historico/`)
-- [ ] `claude.md` e `AGENTS.md` finos e espelhados (regra viva so no soul/mestre)
+- [ ] `claude.md`, `AGENTS.md` e `GEMINI.md` finos e espelhados (regra viva so no soul/mestre)
 - [ ] `index.md` (raiz e contextos) lista TODOS os .md, satelites incluidos
 - [ ] Skills core presentes e validas no caminho do agente detectado
 - [ ] Fechamento apresentado com os proximos passos (PASSO 7)

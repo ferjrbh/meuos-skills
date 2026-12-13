@@ -1,5 +1,5 @@
 # guia_do_os.md · O Manual de Operação deste OS
-> Guia do OS · versão 8 · gerado pelo MeuOS em {{DATA}} · www.meuos.com.br
+> Guia do OS · versão 12 · gerado pelo MeuOS em {{DATA}} · www.meuos.com.br
 
 ## Para você, humano, em 30 segundos
 
@@ -26,6 +26,7 @@ estrutura estiver fora do padrão ou quando uma skill de manutenção pedir os l
 |---------|---------|-------------------|
 | `claude.md` | Entrada do Claude: identidade do dono, regras invioláveis, mapa de contextos, "Como operar este OS" e "Forma da resposta" | Só o mapa de contextos, quando um contexto novo surgir. O resto, só a pedido do dono |
 | `AGENTS.md` | Entrada do ChatGPT/Codex, par do claude.md (as duas dizem o mesmo) | SIM, pelo agente (ex.: seção "## Skills instaladas"). Mudou regra, espelhe no claude.md |
+| `GEMINI.md` | Entrada do Gemini (Antigravity), par do claude.md (dizem o mesmo) | SIM, pelo agente. Mudou regra, espelhe no claude.md e no AGENTS.md |
 | `soul.md` | Sua personalidade: tom, postura, papel | Só a pedido do dono. Regra operacional nunca entra aqui |
 | `guia_do_os.md` | Este manual | NÃO (quem atualiza é a skill `otimizar-os`, com aprovação) |
 | `index.md` | Catálogo geral do OS | SIM. Mantenha atualizado quando criar arquivos |
@@ -45,7 +46,7 @@ estrutura estiver fora do padrão ou quando uma skill de manutenção pedir os l
 
 ### 2. Ordem de leitura ao iniciar qualquer sessão
 
-1. Sua entrada na raiz (`claude.md` se você é Claude; `AGENTS.md` se você é ChatGPT).
+1. Sua entrada na raiz (`claude.md` se você é Claude; `AGENTS.md` se você é ChatGPT; `GEMINI.md` se você é Gemini).
 2. `soul.md`: assuma essa personalidade.
 3. Pergunte (ou detecte) o **contexto** da sessão. Nunca assuma.
 4. Na pasta do contexto: entrada → `documento_mestre.md` → `aprendizados_do_dia.md`.
@@ -59,8 +60,8 @@ Satélite e este guia não entram na leitura inicial: abra quando o "abrir quand
 2. **Zero invenção**: o que não está nos arquivos nem foi verificado, você não afirma como fato.
 3. **Cada regra mora em um lugar só.** Regra inviolável do OS: `claude.md` da raiz. Regra rígida
    de um contexto: `claude.md` do contexto. Comportamento e tom: `soul.md`. Decisão vigente,
-   status e pendência: `documento_mestre.md`. Detalhe de um tema: satélite. `claude.md` e
-   `AGENTS.md` formam um PAR: mexeu em um, espelhe no outro, na mesma pasta.
+   status e pendência: `documento_mestre.md`. Detalhe de um tema: satélite. `claude.md`,
+   `AGENTS.md` e `GEMINI.md` dizem o mesmo: mexeu em um, espelhe nos outros, na mesma pasta.
 4. **Um contexto não contamina o outro**: dados de um cliente ou projeto nunca vazam pra outra pasta.
 5. **Captura antes de fechar**: sessão de trabalho relevante termina com a skill `fim-do-dia`
    (aprendizados no formato Insight + Solução + Não fazer, e o documento mestre atualizado).

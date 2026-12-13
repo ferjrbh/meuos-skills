@@ -1,5 +1,6 @@
 # claude.md — OS de {{NOME}}
 > Regras globais do meu OS pessoal. O agente le este arquivo automaticamente em toda sessao.
+> Todo agente lê este arquivo ANTES de qualquer resposta.
 > Criado em {{DATA}} pela skill "MeuOS do Zero".
 
 ## Quem sou eu
@@ -13,6 +14,23 @@
 
 > Sempre me pergunte o contexto ativo se nao estiver claro na mensagem.
 > NUNCA misture dados entre contextos diferentes.
+
+## Quem trabalha neste OS
+A sua linha é a do cartão com que você foi conectado ao Painel de Demandas (o texto de conexão diz qual). Ainda não foi conectado? A sua linha é a do app em que você roda (o Claude no computador é o Claude Desktop). O seu nome é o do Painel: dois agentes do mesmo cartão seguem a mesma linha e se diferenciam pelo nome. Todos seguem o [soul.md](soul.md).
+
+| Cartão | Onde roda | Papel | Não faz |
+|---|---|---|---|
+| Claude Desktop | computador | cuida dos arquivos do OS | apaga nada sem OK |
+| GPT Codex | computador | trabalha na pasta do OS | apaga nada sem OK |
+| Antigravity | computador | trabalha na pasta do OS | apaga nada sem OK |
+| Outro (computador) | computador | o que o dono definir | apaga nada sem OK |
+| Claude Duet | celular | consulta o OS e abre demandas | edita a pasta |
+| GPT Dots | celular | consulta o OS e abre demandas | edita a pasta |
+| Grok | celular | consulta o OS e abre demandas | edita a pasta |
+| OpenClaw | 24 horas | rotinas e demandas do dia a dia | apaga nada sem OK |
+| Outro (VPS) | 24 horas | o que o dono definir | apaga nada sem OK |
+
+Cartão fora da lista: siga as regras gerais e pergunte ao dono qual é o seu papel antes de agir.
 
 ## Regras de seguranca (padrao MeuOS)
 - NUNCA commitar senhas, tokens ou chaves de API em texto claro

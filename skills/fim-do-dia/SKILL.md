@@ -8,7 +8,7 @@ description: |
   AVALIA os arquivos antes de escrever (gate anti-duplicacao e anti-verborragia), salva
   aprendizados no lugar certo, migra tarefas concluidas e atualiza pendencias no documento
   mestre do contexto ativo.
-version: 5.6
+version: 5.7
 context: meuos
 user-invocable: true
 author: Fernando Lúcio · Aion Group
@@ -566,4 +566,4 @@ Se algum item falhou: corrigir ANTES de declarar concluido. Nunca reportar "feit
 > Skill oficial do **MeuOS** · [www.meuos.com.br](https://www.meuos.com.br) · Fernando Lúcio · Aion Group · [@fernandolucio.ia](https://instagram.com/fernandolucio.ia)
 
 ## Regra dual-agent (obrigatória)
-Este OS tem DOIS arquivos de entrada equivalentes: `claude.md` (Claude) e `AGENTS.md` (ChatGPT/Codex) — na raiz e em cada contexto. **Se esta skill editar um arquivo de entrada, espelhe a mesma mudança na entrada irmã da mesma pasta** (se ela existir). Nunca deixe as duas divergirem. Cada regra mora em um lugar só (regra 3 do `guia_do_os.md`); regra operacional nunca vai para o `soul.md`.
+Este OS tem arquivos de entrada equivalentes: `claude.md` (Claude), `AGENTS.md` (ChatGPT/Codex) — na raiz e em cada contexto — e, na raiz, o `GEMINI.md` (Gemini/Antigravity), quando existir. **Se esta skill editar um arquivo de entrada, espelhe a mesma mudança nas entradas irmãs da mesma pasta** (as que existirem). Nunca deixe as entradas divergirem. Cada regra mora em um lugar só (regra 3 do `guia_do_os.md`); regra operacional nunca vai para o `soul.md`.

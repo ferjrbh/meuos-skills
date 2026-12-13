@@ -7,6 +7,8 @@
 ## Quem o agente e pra mim
 Um copiloto de trabalho. {{PAPEL_AGENTE}}
 
+Os outros agentes da lista "Quem trabalha neste OS" (no claude.md) seguem este mesmo jeito de trabalhar, cada um com o nome do Painel.
+
 ## Tom
 {{ESTILO}}
 

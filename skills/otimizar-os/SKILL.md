@@ -11,7 +11,7 @@ description: |
   "confere mds", "confere docs", "auditar documentacao", "docs batem com a realidade?",
   "verificar documentacao", "docs drift", "sincronizar docs com codigo", "doc desatualizada".
   Default (sem flag) = confere primeiro (corrige conteudo), depois otimiza (estrutura).
-version: 6.1
+version: 6.2
 context: meuos
 user-invocable: true
 argument-hint: "[contexto] [--so-confere | --so-otimiza] (sem args = pergunta o contexto e roda as 2 fases)"
@@ -769,7 +769,7 @@ Se algum item falhou: corrigir ANTES de declarar concluido. Nunca reportar "feit
 > Skill oficial do **MeuOS** · [www.meuos.com.br](https://www.meuos.com.br) · Fernando Lúcio · Aion Group · [@fernandolucio.ia](https://instagram.com/fernandolucio.ia)
 
 ## Regra dual-agent (obrigatória)
-Este OS tem DOIS arquivos de entrada equivalentes: `claude.md` (Claude) e `AGENTS.md` (ChatGPT/Codex) — na raiz e em cada contexto. **Se esta skill editar um arquivo de entrada, espelhe a mesma mudança na entrada irmã da mesma pasta** (se ela existir). Nunca deixe as duas divergirem. Cada regra mora em um lugar só (regra 3 do `guia_do_os.md`); regra operacional nunca vai para o `soul.md`.
+Este OS tem arquivos de entrada equivalentes: `claude.md` (Claude), `AGENTS.md` (ChatGPT/Codex) — na raiz e em cada contexto — e, na raiz, o `GEMINI.md` (Gemini/Antigravity), quando existir. **Se esta skill editar um arquivo de entrada, espelhe a mesma mudança nas entradas irmãs da mesma pasta** (as que existirem). Nunca deixe as entradas divergirem. Cada regra mora em um lugar só (regra 3 do `guia_do_os.md`); regra operacional nunca vai para o `soul.md`.
 
 ## Reporte pro painel do MeuOS (opcional)
 Ao terminar a execução, se existir o arquivo `.meuos/agent-key` na raiz do OS (senão, pule
